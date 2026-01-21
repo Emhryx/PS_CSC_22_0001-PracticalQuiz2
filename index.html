@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Interactive Solar System</title>
+    <script src="script/aframe.min.js"></script>
+  </head>
+
+  <body>
+    <a-scene background="color: #000000">
+
+      <!-- CAMERA (MUCH CLOSER) -->
+      <a-entity position="0 10 40">
+        <a-camera id="mainCamera" wasd-controls look-controls></a-camera>
+      </a-entity>
+
+      <!-- LIGHTING -->
+      <a-light type="ambient" intensity="1.2"></a-light>
+      <a-light type="point" position="-50 -30 -160" intensity="3" distance="800"></a-light>
+
+      <!-- STAR SKY -->
+      <a-sky src="#milky-way" rotation="0 -90 0"></a-sky>
+
+      <!-- SOLAR SYSTEM ROOT -->
+      <a-entity position="-50 -30 -160">
+
+        <!-- SUN -->
+        <a-sphere
+          radius="28"
+          material="src:#sun; emissive:#ffae42; emissiveIntensity:1.8"
+          animation="property: rotation; to: 0 360 0; loop: true; dur: 200000">
+        </a-sphere>
+
+        <!-- ORBIT RINGS -->
+        <a-torus mixin="orbit" radius="30"></a-torus>
+        <a-torus mixin="orbit" radius="45"></a-torus>
+        <a-torus mixin="orbit" radius="65"></a-torus>
+        <a-torus mixin="orbit" radius="85"></a-torus>
+        <a-torus mixin="orbit" radius="120"></a-torus>
+        <a-torus mixin="orbit" radius="155"></a-torus>
+        <a-torus mixin="orbit" radius="175"></a-torus>
+        <a-torus mixin="orbit" radius="200"></a-torus>
+
+        <!-- MERCURY -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 1440">
+          <a-entity position="40 0 0">
+            <a-sphere radius="0.8" material="src:#mercury"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Mercury"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- VENUS -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 3690">
+          <a-entity position="55 0 0">
+            <a-sphere radius="1.8" material="src:#venus"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Venus"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- EARTH + MOON -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 6000">
+          <a-entity position="75 0 0">
+            <a-sphere radius="2.0" material="src:#earth"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Earth"></a-entity>
+
+            <!-- MOON -->
+            <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 450">
+              <a-entity position="6 0 0">
+                <a-sphere radius="0.5" material="src:#moon"></a-sphere>
+              </a-entity>
+            </a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- MARS -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 11280">
+          <a-entity position="95 0 0">
+            <a-sphere radius="1.2" material="src:#mars"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Mars"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- JUPITER -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 77160">
+          <a-entity position="130 0 0">
+            <a-sphere radius="6.5" material="src:#jupiter"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Jupiter"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- SATURN -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 192700">
+          <a-entity position="165 0 0">
+            <a-sphere radius="5.5" material="src:#saturn"></a-sphere>
+            <a-ring src="#saturn-ring"
+                    radius-inner="6.5" radius-outer="10.5"
+                    rotation="-90 0 0"
+                    material="side: double; transparent: true; opacity: 0.8"></a-ring>
+            <a-entity mixin="planetLabel" text="value: Saturn"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- URANUS -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 504000">
+          <a-entity position="195 0 0">
+            <a-sphere radius="3.5" material="src:#uranus"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Uranus"></a-entity>
+          </a-entity>
+        </a-entity>
+
+        <!-- NEPTUNE -->
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 670000">
+          <a-entity position="220 0 0">
+            <a-sphere radius="3.4" material="src:#neptune"></a-sphere>
+            <a-entity mixin="planetLabel" text="value: Neptune"></a-entity>
+          </a-entity>
+        </a-entity>
+
+      </a-entity>
+
+      <!-- ASSETS & MIXINS -->
+      <a-assets>
+        <img id="sun" src="texture/2k_sun.jpg">
+        <img id="mercury" src="texture/2k_mercury.jpg">
+        <img id="venus" src="texture/2k_venus_surface.jpg">
+        <img id="earth" src="texture/2k_earth_daymap.jpg">
+        <img id="mars" src="texture/2k_mars.jpg">
+        <img id="jupiter" src="texture/2k_jupiter.jpg">
+        <img id="saturn" src="texture/2k_saturn.jpg">
+        <img id="saturn-ring" src="texture/2k_saturn_ring_alpha.png">
+        <img id="uranus" src="texture/2k_uranus.jpg">
+        <img id="neptune" src="texture/2k_neptune.jpg">
+        <img id="moon" src="texture/2k_moon.jpg">
+        <img id="milky-way" src="texture/2k_stars_milky_way.jpg">
+
+        <!-- ORBIT MIXIN -->
+        <a-mixin
+          id="orbit"
+          geometry="primitive: torus; radiusTubular: 0.2"
+          material="color: white; opacity: 0.35; shader: flat"
+          rotation="90 0 0">
+        </a-mixin>
+
+        <!-- LABEL MIXIN (BIGGER & CLOSER) -->
+        <a-mixin
+          id="planetLabel"
+          position="0 4 0"
+          text="align:center; color:#ffffff; width:60; value:Planet; wrapCount:20"
+          look-at="#mainCamera">
+        </a-mixin>
+      </a-assets>
+
+    </a-scene>
+  </body>
+</html>
